@@ -63,7 +63,7 @@ Headless mode uses the same binary through `buzz-acp`.
 ## Quick start (headless)
 
 ```bash
-git clone <this-repo-url> hermes-buzz
+git clone https://github.com/0xNyk/hermes-buzz.git
 cd hermes-buzz
 
 # Buzz tools must already be on PATH (built from block/buzz).
