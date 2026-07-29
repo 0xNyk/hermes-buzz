@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Buzz issues
+    url: https://github.com/block/buzz/issues
+    about: Relay, desktop, buzz-acp, and CLI bugs belong in block/buzz.
+  - name: Hermes Agent issues
+    url: https://github.com/NousResearch/hermes-agent/issues
+    about: Agent runtime bugs belong upstream in hermes-agent.

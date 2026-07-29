@@ -1,0 +1,23 @@
+# Local secrets and generated state — never commit
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.nsec
+keys/
+state/
+logs/
+.local/
+buzz-acp.toml
+!buzz-acp.toml.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Agent runtime local state (if pointed into this tree)
+.hermes/

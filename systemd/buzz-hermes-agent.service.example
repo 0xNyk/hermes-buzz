@@ -1,0 +1,29 @@
+# Example systemd user unit for a headless Hermes × Buzz agent.
+#
+# 1. Copy to ~/.config/systemd/user/buzz-hermes-agent.service
+# 2. Replace every /path/to/... with absolute paths on this host
+# 3. Point EnvironmentFile at your real .env (mode 600)
+# 4. systemctl --user daemon-reload
+# 5. systemctl --user enable --now buzz-hermes-agent
+#
+# Optional always-on without login: loginctl enable-linger <user>
+
+[Unit]
+Description=Buzz ACP harness with Hermes Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/hermes-buzz
+EnvironmentFile=-/path/to/hermes-buzz/.env
+# Ensure buzz-acp, buzz, and hermes-acp are on PATH for this service.
+Environment=PATH=/path/to/buzz/target/release:/usr/local/bin:/usr/bin:/bin
+ExecStart=/path/to/hermes-buzz/scripts/run.sh
+Restart=on-failure
+RestartSec=15
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Install]
+WantedBy=default.target

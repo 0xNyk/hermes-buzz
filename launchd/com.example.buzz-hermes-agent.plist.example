@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Example macOS LaunchAgent for a headless Hermes × Buzz agent.
+
+  1. Copy to ~/Library/LaunchAgents/com.example.buzz-hermes-agent.plist
+  2. Replace every /path/to/... with absolute paths
+  3. Keep secrets in .env (chmod 600); do not put keys in this plist
+  4. launchctl load ~/Library/LaunchAgents/com.example.buzz-hermes-agent.plist
+
+  Label is intentionally generic (com.example.*) — rename before installing.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.buzz-hermes-agent</string>
+
+  <key>WorkingDirectory</key>
+  <string>/path/to/hermes-buzz</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/path/to/hermes-buzz/scripts/run.sh</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/path/to/buzz/target/release:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/path/to/hermes-buzz/logs/agent.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/hermes-buzz/logs/agent.err.log</string>
+</dict>
+</plist>

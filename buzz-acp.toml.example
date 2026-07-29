@@ -1,0 +1,14 @@
+# Optional per-channel overrides for buzz-acp.
+# Copy to buzz-acp.toml (gitignored) and edit.
+# Path is controlled by BUZZ_ACP_CONFIG / --config (default: ./buzz-acp.toml).
+#
+# Uncomment a block and replace CHANNEL_UUID with a real channel id.
+#
+# [channel.CHANNEL_UUID]
+# kinds = [9, 46010, 40007]
+# require_mention = true
+#
+# Forum-style channel (posts don't @mention agents):
+# [channel.CHANNEL_UUID]
+# kinds = [9, 46010, 40007, 45001, 45002, 45003]
+# require_mention = false
