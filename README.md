@@ -105,7 +105,7 @@ headless / VPS runs and shared prompt templates.
 | Idle sweep | `BUZZ_ACP_HEARTBEAT_INTERVAL` + `prompts/heartbeat.md` |
 | Per-channel filters | `buzz-acp.toml` |
 
-Full harness reference: [block/buzz `crates/buzz-acp`](https://github.com/block/buzz/tree/main/crates/buzz-acp).
+Full harness reference: [block/buzz](https://github.com/block/buzz).
 
 ## Always-on (optional)
 
